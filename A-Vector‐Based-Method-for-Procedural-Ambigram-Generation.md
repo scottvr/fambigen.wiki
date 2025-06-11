@@ -2,6 +2,7 @@
 
 **Author:** Scott VanRavenswaay
 
+[Full PDF version](https://paperclipmaximizer.ai/fambigen.pdf)
 ---
 ### Abstract: 
 
