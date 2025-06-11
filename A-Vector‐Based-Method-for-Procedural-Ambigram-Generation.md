@@ -12,7 +12,7 @@ Rotational ambigrams - typographic designs that read as the same or a different 
 
 #### 1. Introduction
 
-The creation of ambigrams is a design discipline that combines artistic creativity with geometric constraints. A rotationally symmetric ambigram must form a legible character when viewed both upright and upside-down. This dual-state requirement makes their manual design a non-trivial task. While previous work has explored specific solutions, a generalized, procedural approach remains a compelling challenge.
+The creation of ambigrams is a design discipline that combines artistic creativity with geometric constraints. A rotationally symmetric ambigram must form a legible character when viewed both upright and upside-down. This dual-state requirement makes their manual design a non-trivial task. While previous work has explored specific solutions[1] involving manual usage of a vector graphics editor[1], a generalized, procedural approach remains a compelling challenge.
 
 This paper details a method for automatically generating an ambigrammatic glyph that fuses two source characters (e.g., 'a' and 'b'). Our primary contribution is a purely vector-based pipeline that constructs a hollow "outline" style ambigram from existing general-purpose fonts readily available on the user's computer or downloadable from the Internet. This method avoids the common pitfalls of rasterization-based approaches, such as aliasing artifacts and computational expense, by operating directly on the glyphs' mathematical path data.
 
@@ -77,7 +77,7 @@ The described `outline` strategy successfully generates single-stroke ambigramma
 
 #### 4. Discussion and Future Work
 
-The primary strength of this method is its simplicity and robustness in that it can work with any TrueType Font, needs no GPU nor expensive machine learning training, and does not need any prior knowledge of the font it is to work with. By relying on a small set of vector operations, it avoids the complex failure modes encountered during our experiments with raster-space skeletonization and dilation, which included low-level library crashes and unrecoverable visual artifacts.
+The primary strength of this method is its simplicity and robustness in that it can work with any TrueType Font, needs no GPU nor expensive machine learning training[2], and does not need any prior knowledge of the font it is to work with. By relying on a small set of vector operations, it avoids the complex failure modes encountered during our experiments with raster-space skeletonization and dilation, which included low-level library crashes and unrecoverable visual artifacts.
 
 The main limitation is that the aesthetic quality is highly dependent on the geometric relationship between the two source characters. Not all pairs produce a legible result, necessitating a "human-in-the-loop" to judge the output, but considering the use cases are all for human consumption (visual arts, tattoos, etc), this is really just a matter of taste.
 
@@ -93,5 +93,11 @@ We have presented a robust and efficient method for the procedural generation of
 
 #### 6. Code and Examples
 
- - The source code is for fambigen is available at https://github.com/scottvr/fambigen
+- The source code is for fambigen is available at https://github.com/scottvr/fambigen
 - A Typeface gallery demonstrating a non-cherry-picked pass over all 406 TrueType Fonts in the `c:\windows\Fonts` directory on his personal computer can be seen at https://killsignal.net/deadbeef
+
+
+#### 7. References
+[1] Loviscach, Joern. Finding Approximate Ambigrams and Making them Exact. In *The Eurographics Association*. https://doi.org/10.2312/egsh.20101039
+
+[2] Boheng Zhao1 Rana Hanocka2 Raymond A. Yeh1. 1Dept. of CS, Purdue University 2Dept. of CS, University of Chicago. AmbiGen: Generating Ambigrams from Pre-trained Diffusion Model. 
