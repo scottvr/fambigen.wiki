@@ -95,7 +95,7 @@ We have presented a robust and efficient method for the procedural generation of
 #### 6. Code and Examples
 
 - The source code is for fambigen is available at https://github.com/scottvr/fambigen
-- A Typeface gallery demonstrating a non-cherry-picked pass over all 406 TrueType Fonts in the `c:\windows\Fonts` directory on his personal computer can be seen at https://killsignal.net/deadbeef
+- A Typeface gallery demonstrating a non-cherry-picked pass over all 406 TrueType Fonts in the `c:\windows\Fonts` directory on the author's personal computer can be seen at https://killsignal.net/deadbeef
 
 
 #### 7. References
