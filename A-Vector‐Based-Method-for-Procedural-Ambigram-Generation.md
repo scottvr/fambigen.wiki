@@ -21,7 +21,51 @@ This paper details a method for automatically generating an ambigrammatic glyph 
 
 #### 2. Methodology
 
-Our approach transforms two source glyph paths, `P₁` and `P₂`, into a single, rotationally symmetric ambigram path, `P_ambigram`. The process consists of three main stages: alignment, merging, and outlining.
+Our approach transforms two source glyph paths, `P₁` and `P₂`, into a single, rotationally symmetric ambigram path, `P_ambigram`. The process consists of three main stages: alignment, merging, and outlining. The vector processing pipeline of our fambigram application is shown below.
+
+```mermaid
+graph LR
+    subgraph Input ["Input Parameters"]
+        direction TB
+        A["Character Pair (c1, c2)"]
+        B["TrueType Font"]
+        C["Scale Factor (e.g., 0.88)"]
+    end
+    
+    subgraph Stage1 ["Glyph Preparation & Alignment"]
+        direction TB
+        D["Extract vector paths P1, P2 from font"]
+        E["Rotate P2 by 180° → P2'"]
+        F["Calculate centroids C1, C2"]
+        G["Translate paths to origin:<br/>P1_aligned = translate(P1, -C1)<br/>P2_aligned = translate(P2', -C2)"]
+        H["Boolean Union:<br/>P_base = union(P1_aligned, P2_aligned)"]
+        
+        D --> E --> F --> G --> H
+    end
+    
+    subgraph Stage2 ["Outline Generation"]
+        direction TB
+        I["Calculate P_base center and bounds"]
+        J["Create scaling transform:<br/>T(center) × S(scale_factor) × T(-center)"]
+        K["Apply transform:<br/>P_scaled = apply_transform(P_base, transform)"]
+        L["Boolean XOR:<br/>P_ambigram = P_base ⊕ P_scaled"]
+        
+        I --> J --> K --> L
+    end
+    
+    subgraph Output ["Output"]
+        direction TB
+        M["Save P_ambigram as SVG"]
+        N["Optional: Render to PNG"]
+    end
+    
+    A --> D
+    B --> D
+    C --> J
+    H --> I
+    L --> M
+    M --> N
+```
 
 **2.1. Initial Glyph Preparation**
 
